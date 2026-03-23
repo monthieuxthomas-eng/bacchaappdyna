@@ -1,0 +1,13 @@
+[
+  {
+    "id": "kc1hhk6g",
+    "wallet": "0xBacchaFestivalWallet",
+    "identity": {
+      "prenom": "thomas",
+      "nom": "monthieux",
+      "email": "monthieuxthomas@gmail.com"
+    },
+    "type": "standard",
+    "signature": "689936e3"
+  }
+]

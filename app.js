@@ -117,19 +117,22 @@ function renderTickets(container) {
     const div = document.createElement('div');
     div.className = 'ticket';
     const typeLabel = ticket.type === 'vip' ? '<span style="color:#d32f2f;font-weight:bold">VIP</span>' : 'Standard';
+    // Génère une URL unique pour le ticket
+    const dynamicUrl = `${window.location.origin}/ticket/${ticket.id}`;
     div.innerHTML = `
       <div>
         <b>Ticket Baccha #${idx+1}</b> (${typeLabel})<br>
         SBT: <span style="color:#ff6f00">${ticket.id}</span><br>
         Adresse: <span style="color:#e65100">${state.wallet}</span><br>
-        Clé de sécurité : <span style="color:#388e3c">${ticket.signature}</span>
+        Clé de sécurité : <span style="color:#388e3c">${ticket.signature}</span><br>
+        <span style="font-size:0.9em;color:#888">QR dynamique : <a href="${dynamicUrl}" target="_blank">${dynamicUrl}</a></span>
       </div>
       <div class="qr" id="qr-${idx}"></div>
       <button onclick="window.downloadTicket(${idx})">Télécharger le ticket</button>
     `;
     container.appendChild(div);
-    // Ajoute la clé de sécurité dans le QR
-    window.generateQR(`BacchaFestival2026|Ticket-${ticket.id}|${state.wallet}|${ticket.type}|${ticket.signature}`, `qr-${idx}`);
+    // Le QR code encode maintenant l'URL dynamique
+    window.generateQR(dynamicUrl, `qr-${idx}`);
   });
 }
 

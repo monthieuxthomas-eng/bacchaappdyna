@@ -17,11 +17,22 @@ window.mintSBT = async function(wallet, identity, type) {
   // Génère la signature du ticket
   const data = `${id}|${wallet}|${identity.email}|${type}|${SECRET_KEY}`;
   const signature = simpleHash(data);
-  return {
+  const ticket = {
     id,
     wallet,
     identity,
     type,
     signature // clé de sécurité à vérifier côté scanner
   };
+  // Enregistre le ticket dans tickets.json côté serveur (appel API local)
+  try {
+    await fetch('/save-ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ticket)
+    });
+  } catch (e) {
+    // ignore erreur locale (dev)
+  }
+  return ticket;
 };
